@@ -1237,6 +1237,11 @@
       opacity: 1;
       transform: none;
     }
+
+    /* Fallback — if JS doesn't fire, still show content */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; }
+    }
   </style>
 </head>
 <body>
@@ -1840,8 +1845,13 @@
           observer.unobserve(e.target);
         }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.05, rootMargin: '0px 0px -50px 0px' });
     reveals.forEach(r => observer.observe(r));
+
+    // Force show all reveals after 3 seconds as fallback
+    setTimeout(() => {
+      reveals.forEach(r => r.classList.add('visible'));
+    }, 3000);
 
     // Skill bars animate on scroll
     const skillCards = document.querySelectorAll('.skill-card');
