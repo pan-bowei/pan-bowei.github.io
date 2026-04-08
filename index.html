@@ -1790,41 +1790,44 @@
             </div>
           </a>
         </div>
-        <div class="reveal">
-          <div class="contact-form">
-            <div class="form-row">
-              <div class="form-group">
-                <label>First Name</label>
-                <input type="text" placeholder="Jane">
-              </div>
-              <div class="form-group">
-                <label>Last Name</label>
-                <input type="text" placeholder="Doe">
-              </div>
-            </div>
-            <div class="form-group">
-              <label>Email Address</label>
-              <input type="email" placeholder="jane@company.com">
-            </div>
-            <div class="form-group">
-              <label>Service Needed</label>
-              <select>
-                <option value="">Select a service...</option>
-                <option>Lead Research & List Building</option>
-                <option>Market & Competitor Research</option>
-                <option>Landing Page Strategy & Build</option>
-                <option>Lead Magnet Strategy</option>
-                <option>Email Marketing & Sequences</option>
-                <option>CRM Pipeline & KPI Reporting</option>
-                <option>Full Lead Generation System (All-in-One)</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>Message</label>
-              <textarea placeholder="Tell me about your project, timeline, and goals..."></textarea>
-            </div>
-            <button class="btn-submit" onclick="handleSubmit(this)">Send Message ✦</button>
-          </div>
+       <div class="reveal">
+  <form class="contact-form"
+        action="https://formspree.io/f/xaqlkakd"
+        method="POST">
+    <div class="form-row">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" name="first_name" placeholder="Jane" required>
+      </div>
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" name="last_name" placeholder="Doe" required>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" name="email" placeholder="jane@company.com" required>
+    </div>
+    <div class="form-group">
+      <label>Service Needed</label>
+      <select name="service" required>
+        <option value="">Select a service...</option>
+        <option>Lead Research & List Building</option>
+        <option>Market & Competitor Research</option>
+        <option>Landing Page Strategy & Build</option>
+        <option>Lead Magnet Strategy</option>
+        <option>Email Marketing & Sequences</option>
+        <option>CRM Pipeline & KPI Reporting</option>
+        <option>Full Lead Generation System (All-in-One)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Message</label>
+      <textarea name="message" placeholder="Tell me about your project, timeline, and goals..."></textarea>
+    </div>
+    <button type="submit" class="btn-submit">Send Message ✦</button>
+  </form>
+</div>
         </div>
       </div>
     </div>
@@ -1837,8 +1840,8 @@
       <div class="footer-copy">© 2026 Wahyu Prabowo. All rights reserved.</div>
       <div class="footer-socials">
         <a href="https://www.linkedin.com/in/wahyu-prabowo-bowei/" class="social-btn" title="LinkedIn" target="_blank">💼</a>
-        <a href="https://wa.me/62895632524004" class="social-btn" title="WhatsApp" target="_blank">💬</a>
-        <a href="/cdn-cgi/l/email-protection#bacac8dbd8d5cdd594ccd3c8cecfdbd6dbc9c9d3c9cedbd4cefaddd7dbd3d694d9d5d7" class="social-btn" title="Email">📧</a>
+        <a href="https://t.me/panbowei" class="social-btn" title="Telegram" target="_blank">💬</a>
+        <a href="prabowo.virtualassistant@gmail.com" class="social-btn" title="Email">📧</a>
       </div>
     </div>
   </footer>
