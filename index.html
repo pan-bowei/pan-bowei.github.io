@@ -1907,7 +1907,25 @@
         window.scrollY > 20 ? '0 4px 30px rgba(0,0,0,0.3)' : 'none';
     });
 
-    // FAQ accordion
+     // FAQ accordion
     function toggleFaq(btn) {
       const item = btn.parentElement;
-      const
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    // Contact form
+    function handleSubmit(btn) {
+      btn.textContent = 'Message Sent! ✓';
+      btn.style.background = 'linear-gradient(135deg,#00c47a,#00e8a0)';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = 'Send Message ✦';
+        btn.style.background = '';
+        btn.disabled = false;
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
