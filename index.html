@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Wahyu Prabowo — Lead Generation Virtual Assistant</title>
-  <meta name="description" content="Wahyu Prabowo — Lead Generation Virtual Assistant. I help Real Estate Agents, Career Coaches & Service-Based Businesses attract, capture and convert qualified leads.">
+  <meta name="description" content="Wahyu Prabowo — Lead Generation Virtual Assistant. I help Real Estate Agents, Career Coaches & Service-Based Businesses attract, capture and convert qualified leads through landing pages, email systems & structured outreach.">
   <meta property="og:title" content="Wahyu Prabowo | Lead Generation VA">
   <meta property="og:description" content="Helping businesses attract, capture and convert qualified leads through strategic landing pages, email systems & structured outreach.">
   <meta property="og:type" content="website">
@@ -999,311 +999,665 @@
       width: 40px; height: 40px;
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
-      border-radius: 10px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--cyan);
+      color: var(--text-muted);
       text-decoration: none;
       font-size: 1rem;
       transition: all 0.2s;
-      cursor: pointer;
     }
 
     .social-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(0,212,255,0.05);
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: rgba(10,15,46,0.98);
+        padding: 20px;
+        border-bottom: 1px solid var(--glass-border);
+        gap: 16px;
+        backdrop-filter: blur(20px);
+      }
+      .nav-cta { display: none; }
+      .hamburger { display: flex; }
+
+      #hero { padding: 100px 20px 60px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .hero-visual { order: -1; }
+      .hero-card-main { width: 100%; max-width: 320px; margin: 0 auto; }
+      .floating-badge.top-right { top: -10px; right: -10px; font-size: 0.7rem; padding: 7px 12px; }
+      .floating-badge.bottom-left { bottom: -10px; left: -10px; font-size: 0.7rem; padding: 7px 12px; }
+
+      section { padding: 70px 20px; }
+
+      #about .about-grid { grid-template-columns: 1fr; }
+      .about-highlights { grid-template-columns: 1fr; }
+      .about-photo-frame { max-width: 300px; }
+
+      .portfolio-grid { grid-template-columns: 1fr 1fr; }
+
+      .contact-grid { grid-template-columns: 1fr; }
+
+      .form-row { grid-template-columns: 1fr; }
+
+      .footer-inner { flex-direction: column; align-items: center; text-align: center; }
+    }
+
+    @media (max-width: 560px) {
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 20px; }
+    }
+
+    /* ── RESULTS STATS ── */
+    .results-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 48px;
+      margin-bottom: 12px;
+    }
+
+    .result-stat-card {
+      padding: 32px 24px;
+      background: var(--gradient-card);
+      border: 1px solid var(--glass-border-strong);
+      border-radius: 20px;
+      text-align: center;
+      backdrop-filter: blur(16px);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .result-stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,212,255,0.15);
+    }
+
+    .result-stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      background: var(--gradient-accent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .result-stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 500;
+    }
+
+    /* ── TOOLS ── */
+    #tools { background: rgba(255,255,255,0.01); }
+
+    .tools-categories {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      margin-top: 56px;
+    }
+
+    .tools-category {}
+
+    .tools-cat-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 14px;
+      padding-left: 2px;
+    }
+
+    .tools-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tool-pill {
+      padding: 10px 18px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      backdrop-filter: blur(10px);
+      transition: all 0.2s;
+      cursor: default;
+    }
+
+    .tool-pill:hover {
       border-color: var(--glass-border-strong);
-      background: rgba(0,212,255,0.08);
+      background: rgba(0,212,255,0.07);
+      color: var(--cyan);
       transform: translateY(-2px);
     }
 
-    @media (max-width: 768px) {
-      .nav-links { display: none; }
-      .hamburger { display: flex; }
-      .hero-inner, #about .about-grid, .contact-grid { grid-template-columns: 1fr; }
-      .portfolio-grid { grid-template-columns: 1fr; }
+    /* ── FAQ ── */
+    .faq-list {
+      margin-top: 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      overflow: hidden;
+      backdrop-filter: blur(16px);
+      transition: border-color 0.3s;
+    }
+
+    .faq-item:hover { border-color: var(--glass-border-strong); }
+
+    .faq-question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 28px;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      gap: 16px;
+      transition: color 0.2s;
+    }
+
+    .faq-question:hover { color: var(--cyan); }
+
+    .faq-icon {
+      font-size: 1.4rem;
+      color: var(--cyan);
+      flex-shrink: 0;
+      transition: transform 0.3s;
+      line-height: 1;
+    }
+
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+    }
+
+    .faq-item.open .faq-answer { max-height: 200px; }
+
+    .faq-answer p {
+      padding: 0 28px 22px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.75;
+      font-weight: 300;
+    }
+
+    @media (max-width: 900px) {
+      .results-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 560px) {
+      .results-stats { grid-template-columns: 1fr 1fr; }
+      .result-stat-num { font-size: 1.8rem; }
+    }
+
+    /* ── SCROLL REVEAL ── */
+    /* Scroll reveal — safe default */
+    .reveal {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Only animate if JS adds this class to body */
+    body.js-ready .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    body.js-ready .reveal.visible {
+      opacity: 1;
+      transform: none;
     }
   </style>
 </head>
 <body>
-  <!-- Navigation -->
-  <nav>
-    <div class="nav-brand">WAHYU</div>
-    <ul class="nav-links">
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-brand">Prabowo<span style="color:var(--cyan)">.</span></div>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#services">Services</a></li>
-      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#portfolio">Results</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#faq">FAQ</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <button class="nav-cta">Get In Touch</button>
-    <button class="hamburger">
-      <span></span><span></span><span></span>
-    </button>
+    <a href="#contact" class="nav-cta">Hire Me</a>
   </nav>
 
-  <!-- Hero Section -->
+  <!-- HERO -->
   <section id="hero">
     <div class="hero-inner">
-      <div>
+      <div class="hero-content">
         <div class="hero-badge">
           <span class="badge-dot"></span>
-          Available Now
+          Available for new projects
         </div>
         <h1 class="hero-title">
-          Attract & Convert Qualified <span class="gradient-text">Leads</span>
+          Lead Generation<br>& <span class="gradient-text">Virtual Assistant</span><br>Specialist
         </h1>
         <p class="hero-sub">
-          I help Real Estate Agents, Career Coaches & Service-Based Businesses build high-converting funnel systems that attract, capture and convert qualified leads.
+          Helping Real Estate Agents, Career Coaches & Service-Based Businesses attract, capture and convert qualified leads — through strategic landing pages, email systems & structured outreach.
         </p>
         <div class="hero-actions">
-          <button class="btn-primary">Book a Call</button>
-          <button class="btn-outline">View Portfolio</button>
+          <a href="#contact" class="btn-primary">Let's Work Together</a>
+          <a href="#portfolio" class="btn-outline">View My Work</a>
         </div>
         <div class="hero-stats">
           <div class="stat">
-            <div class="stat-num">50+</div>
-            <div class="stat-label">Projects Completed</div>
+            <div class="stat-num">3+</div>
+            <div class="stat-label">Industries Served</div>
           </div>
           <div class="stat">
-            <div class="stat-num">$2.5M</div>
-            <div class="stat-label">Revenue Generated</div>
+            <div class="stat-num">6</div>
+            <div class="stat-label">Services Offered</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Remote Ready</div>
           </div>
         </div>
       </div>
+
       <div class="hero-visual">
+        <div class="floating-badge top-right">
+          <span class="fb-icon">🎯</span> IT Engineering Background
+        </div>
         <div class="hero-card-main">
           <div class="avatar-ring">
-            <div class="avatar-inner">W</div>
+            <div class="avatar-inner">WP</div>
           </div>
-          <h3 class="hero-card-name">Wahyu Prabowo</h3>
-          <p class="hero-card-role">Lead Generation Virtual Assistant</p>
+          <div class="hero-card-name">Wahyu Prabowo</div>
+          <div class="hero-card-role">Lead Generation VA · Landing Pages · Email Systems</div>
           <div class="hero-card-tags">
-            <span class="tag">Lead Funnels</span>
-            <span class="tag">Email Systems</span>
-            <span class="tag">Conversions</span>
+            <span class="tag">Lead Generation</span>
+            <span class="tag">Landing Pages</span>
+            <span class="tag">Email Marketing</span>
+            <span class="tag">CRM Setup</span>
+            <span class="tag">Market Research</span>
+            <span class="tag">Lead Magnet</span>
           </div>
-          <div class="floating-badge top-right">
-            <span class="fb-icon">⚡</span>Fast Turnaround
-          </div>
-          <div class="floating-badge bottom-left">
-            <span class="fb-icon">✓</span>High Quality
-          </div>
+        </div>
+        <div class="floating-badge bottom-left">
+          <span class="fb-icon">💼</span> Open for Remote Work
         </div>
       </div>
     </div>
   </section>
 
-  <!-- About Section -->
+  <!-- ABOUT -->
   <section id="about">
     <div class="section-inner">
-      <div class="section-label">About Me</div>
-      <h2 class="section-title">Who I Am & What I Do</h2>
-      <p class="section-desc">
-        With 5+ years of experience in digital marketing and sales funnels, I've helped 50+ businesses generate over $2.5M in revenue.
-      </p>
-      
+      <span class="section-label">About Me</span>
+      <h2 class="section-title">The man behind<br>your lead system</h2>
       <div class="about-grid">
         <div class="about-text">
-          <p>
-            I specialize in creating end-to-end lead generation systems that work on autopilot. From landing pages to email sequences, I handle everything needed to attract qualified prospects and convert them into paying customers.
-          </p>
-          <p>
-            My approach is data-driven and results-oriented. I don't just build funnels—I optimize them for maximum conversions and ROI.
-          </p>
-          
+          <p>You didn't start your business to spend hours chasing leads. But somehow, that's where most of your time goes. I get it — and I can fix it.</p>
+          <p>I'm Wahyu Prabowo, a Virtual Assistant with a background in <strong style="color:var(--text-primary)">IT Engineering</strong> and <strong style="color:var(--text-primary)">Strategic Management</strong> who specializes in building lead generation systems. That combination means I don't just understand the strategy — I can actually build the technical side too. The research, the landing page, the emails, the tracking — all connected into one system that works for you automatically.</p>
+          <p style="color:var(--cyan);font-style:italic;font-weight:500;">"My clients don't chase leads anymore. They wake up with a system that does it for them — and spend their time doing what they actually love."</p>
           <div class="about-highlights">
             <div class="highlight-item">
+              <div class="highlight-icon">⚙️</div>
+              <div class="highlight-title">IT Engineering</div>
+              <div class="highlight-desc">I build the technical side — landing pages, CRM, automations</div>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-icon">📐</div>
+              <div class="highlight-title">Strategic Management</div>
+              <div class="highlight-desc">Data-driven strategy behind every system I build</div>
+            </div>
+            <div class="highlight-item">
               <div class="highlight-icon">🎯</div>
-              <h4 class="highlight-title">Lead Capture</h4>
-              <p class="highlight-desc">Strategic landing pages & opt-in forms</p>
+              <div class="highlight-title">Full System Builder</div>
+              <div class="highlight-desc">Research, pages, emails, CRM — all connected</div>
             </div>
             <div class="highlight-item">
-              <div class="highlight-icon">📧</div>
-              <h4 class="highlight-title">Email Automation</h4>
-              <p class="highlight-desc">Nurture sequences that convert</p>
-            </div>
-            <div class="highlight-item">
-              <div class="highlight-icon">📊</div>
-              <h4 class="highlight-title">Analytics</h4>
-              <p class="highlight-desc">Track & optimize every metric</p>
-            </div>
-            <div class="highlight-item">
-              <div class="highlight-icon">🚀</div>
-              <h4 class="highlight-title">Scaling</h4>
-              <p class="highlight-desc">Grow your leads sustainably</p>
+              <div class="highlight-icon">🌐</div>
+              <div class="highlight-title">Remote Worldwide</div>
+              <div class="highlight-desc">Available for clients across all time zones</div>
             </div>
           </div>
         </div>
-        
         <div class="about-visual">
-          <div class="about-photo-frame">📱</div>
+          <div class="about-photo-frame">
+            📸
+            <div style="position:absolute;bottom:24px;left:24px;right:24px;padding:16px 20px;background:rgba(10,15,46,0.85);border:1px solid var(--glass-border);border-radius:14px;backdrop-filter:blur(16px);">
+              <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:2px;">Replace with your photo</div>
+              <div style="font-family:'Syne',sans-serif;font-weight:700;">Wahyu Prabowo</div>
+              <div style="font-size:0.82rem;color:var(--cyan);">Lead Generation VA</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Skills Section -->
+  <!-- SKILLS -->
   <section id="skills">
     <div class="section-inner">
-      <div class="section-label">What I Offer</div>
-      <h2 class="section-title">Core Skills & Expertise</h2>
-      
+      <span class="section-label">Expertise</span>
+      <h2 class="section-title">Skills I bring<br>to every project</h2>
+      <p class="section-desc">Built through real client work — every skill connects to building a system that fills your pipeline automatically.</p>
       <div class="skills-grid">
-        <div class="skill-card">
-          <div class="skill-icon">🎨</div>
-          <h4 class="skill-name">Landing Pages</h4>
-          <div class="skill-bar-track">
-            <div class="skill-bar-fill" style="width: 95%"></div>
-          </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">🎯</div>
+          <div class="skill-name">Lead Research & List Building</div>
+          <div style="font-size:0.82rem;color:var(--text-muted);">LinkedIn, Apollo.io, Hunter.io, Lusha</div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:95%"></div></div>
           <div class="skill-pct">95%</div>
         </div>
-        
-        <div class="skill-card">
-          <div class="skill-icon">📧</div>
-          <h4 class="skill-name">Email Marketing</h4>
-          <div class="skill-bar-track">
-            <div class="skill-bar-fill" style="width: 90%"></div>
-          </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">🖥️</div>
+          <div class="skill-name">Landing Page Build</div>
+          <div style="font-size:0.82rem;color:var(--text-muted);">Tilda, Carrd, HTML/CSS/JS</div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div>
           <div class="skill-pct">90%</div>
         </div>
-        
-        <div class="skill-card">
-          <div class="skill-icon">💻</div>
-          <h4 class="skill-name">Funnel Building</h4>
-          <div class="skill-bar-track">
-            <div class="skill-bar-fill" style="width: 92%"></div>
-          </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">📧</div>
+          <div class="skill-name">Email Marketing & Sequences</div>
+          <div style="font-size:0.82rem;color:var(--text-muted);">MailerLite, Gmail Workflow</div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:88%"></div></div>
+          <div class="skill-pct">88%</div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">📊</div>
+          <div class="skill-name">CRM & Pipeline Management</div>
+          <div style="font-size:0.82rem;color:var(--text-muted);">Google Sheets, HubSpot, Notion</div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:92%"></div></div>
           <div class="skill-pct">92%</div>
         </div>
-        
-        <div class="skill-card">
-          <div class="skill-icon">📊</div>
-          <h4 class="skill-name">Analytics Setup</h4>
-          <div class="skill-bar-track">
-            <div class="skill-bar-fill" style="width: 88%"></div>
-          </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">🔍</div>
+          <div class="skill-name">Market & Competitor Research</div>
+          <div style="font-size:0.82rem;color:var(--text-muted);">Google, Apollo, Manual Research</div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div>
+          <div class="skill-pct">90%</div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">🎁</div>
+          <div class="skill-name">Lead Magnet Strategy</div>
+          <div style="font-size:0.82rem;color:var(--text-muted);">Content Strategy, Canva, Copywriting</div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%"></div></div>
+          <div class="skill-pct">85%</div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">💻</div>
+          <div class="skill-name">HTML / CSS / JavaScript</div>
+          <div style="font-size:0.82rem;color:var(--text-muted);">Custom Builds, GitHub Pages</div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%"></div></div>
+          <div class="skill-pct">85%</div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">🤖</div>
+          <div class="skill-name">AI & Automation Tools</div>
+          <div style="font-size:0.82rem;color:var(--text-muted);">ChatGPT, Claude AI, Zapier</div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:88%"></div></div>
           <div class="skill-pct">88%</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Services Section -->
+  <!-- SERVICES -->
   <section id="services">
     <div class="section-inner">
-      <div class="section-label">My Services</div>
-      <h2 class="section-title">What Can I Do For You?</h2>
-      
+      <span class="section-label">What I Do</span>
+      <h2 class="section-title">Six services.<br>One complete system.</h2>
+      <p class="section-desc">Every part connects to the next — so your leads flow from research, to your page, to your inbox, to your calendar automatically.</p>
       <div class="services-grid">
-        <div class="service-card">
-          <div class="service-icon">🎯</div>
-          <h3 class="service-title">Lead Funnel Setup</h3>
-          <p class="service-desc">
-            Complete lead generation system design, landing page creation, and automation setup to capture qualified leads 24/7.
-          </p>
-          <a href="#contact" class="service-link">Learn More →</a>
+        <div class="service-card reveal">
+          <div class="service-icon">🔍</div>
+          <div class="service-title">Lead Research & List Building</div>
+          <div class="service-desc">I find the right people for you — not just any list, but real qualified prospects who actually fit your business. Sourced from LinkedIn, Apollo, Google & directories.</div>
+          <a href="#contact" class="service-link">Get Started →</a>
         </div>
-        
-        <div class="service-card">
+        <div class="service-card reveal">
+          <div class="service-icon">📊</div>
+          <div class="service-title">Market & Competitor Research</div>
+          <div class="service-desc">I dig into your market so you know exactly who to target, what they care about, and how to stand out — before spending a cent on ads.</div>
+          <a href="#contact" class="service-link">Get Started →</a>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">🖥️</div>
+          <div class="service-title">Landing Page Strategy & Build</div>
+          <div class="service-desc">I build pages that actually convert — on Tilda, Carrd, or custom HTML/CSS/JS. When people land on your page, they don't just scroll and leave.</div>
+          <a href="#contact" class="service-link">Get Started →</a>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">🎁</div>
+          <div class="service-title">Lead Magnet Strategy</div>
+          <div class="service-desc">I create something valuable enough that people willingly give you their contact — because they actually want it. Strategy + setup included.</div>
+          <a href="#contact" class="service-link">Get Started →</a>
+        </div>
+        <div class="service-card reveal">
           <div class="service-icon">📧</div>
-          <h3 class="service-title">Email Sequences</h3>
-          <p class="service-desc">
-            Strategic email campaigns designed to nurture leads and guide them through your sales process for higher conversions.
-          </p>
-          <a href="#contact" class="service-link">Learn More →</a>
+          <div class="service-title">Email Marketing & Sequences</div>
+          <div class="service-desc">I set up emails that feel personal, not spammy — so your leads stay warm and actually look forward to hearing from you. Built on MailerLite.</div>
+          <a href="#contact" class="service-link">Get Started →</a>
         </div>
-        
-        <div class="service-card">
-          <div class="service-icon">💡</div>
-          <h3 class="service-title">Funnel Optimization</h3>
-          <p class="service-desc">
-            Analyze and improve existing funnels to increase conversion rates and maximize revenue from your current traffic.
-          </p>
-          <a href="#contact" class="service-link">Learn More →</a>
+        <div class="service-card reveal">
+          <div class="service-icon">📈</div>
+          <div class="service-title">CRM Pipeline & KPI Reporting</div>
+          <div class="service-desc">I track everything so you always know what's working, what's not, and where your next client is coming from. Weekly reports included.</div>
+          <a href="#contact" class="service-link">Get Started →</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Portfolio Section -->
+  <!-- PORTFOLIO / RESULTS -->
   <section id="portfolio">
     <div class="section-inner">
-      <div class="section-label">Portfolio</div>
-      <h2 class="section-title">Recent Work & Results</h2>
-      
-      <div class="portfolio-grid">
-        <div class="portfolio-card">
-          <div class="portfolio-card-bg">🏠</div>
+      <span class="section-label">Portfolio & Results</span>
+      <h2 class="section-title">Real work,<br>real results</h2>
+      <p class="section-desc">Every project is measured by outcomes — not just effort. Here's what I've built and delivered for real clients.</p>
+
+      <div class="results-stats reveal">
+        <div class="result-stat-card">
+          <div class="result-stat-num">100+</div>
+          <div class="result-stat-label">Qualified Leads Built</div>
+        </div>
+        <div class="result-stat-card">
+          <div class="result-stat-num">3</div>
+          <div class="result-stat-label">Email Sequences Launched</div>
+        </div>
+        <div class="result-stat-card">
+          <div class="result-stat-num">5</div>
+          <div class="result-stat-label">CRM Stages Tracked</div>
+        </div>
+        <div class="result-stat-card">
+          <div class="result-stat-num">7days</div>
+          <div class="result-stat-label">Signup to Booked Call</div>
+        </div>
+      </div>
+
+      <div class="portfolio-grid" style="margin-top:32px;">
+        <div class="portfolio-card reveal" style="background:linear-gradient(135deg,rgba(26,108,255,0.15),rgba(0,212,255,0.08));">
+          <div class="portfolio-card-bg">🖥️</div>
           <div class="portfolio-overlay">
-            <h3 class="portfolio-card-title">Real Estate Lead Funnel</h3>
-            <p class="portfolio-card-cat">Case Study</p>
+            <div class="portfolio-card-title">Landing Page — Adelaide Property Brokers</div>
+            <div class="portfolio-card-cat">Tilda · Real Estate · Mobile-First · MailerLite Connected</div>
           </div>
         </div>
-        
-        <div class="portfolio-card">
-          <div class="portfolio-card-bg">👔</div>
+        <div class="portfolio-card reveal" style="background:linear-gradient(135deg,rgba(0,212,255,0.12),rgba(26,108,255,0.06));">
+          <div class="portfolio-card-bg">💻</div>
           <div class="portfolio-overlay">
-            <h3 class="portfolio-card-title">Career Coaching Campaign</h3>
-            <p class="portfolio-card-cat">Email Sequence</p>
+            <div class="portfolio-card-title">Custom Landing Page — HTML/CSS/JS</div>
+            <div class="portfolio-card-cat">GitHub Pages · No Monthly Fees · Full Design Freedom</div>
           </div>
         </div>
-        
-        <div class="portfolio-card">
-          <div class="portfolio-card-bg">💼</div>
+        <div class="portfolio-card reveal" style="background:linear-gradient(135deg,rgba(126,232,250,0.1),rgba(26,108,255,0.1));">
+          <div class="portfolio-card-bg">📧</div>
           <div class="portfolio-overlay">
-            <h3 class="portfolio-card-title">Service Business Optimization</h3>
-            <p class="portfolio-card-cat">Funnel Audit</p>
+            <div class="portfolio-card-title">Email Sequence — Signup to Booked Call in 7 Days</div>
+            <div class="portfolio-card-cat">MailerLite · 3 Emails · Trust → Convert Flow</div>
+          </div>
+        </div>
+        <div class="portfolio-card reveal" style="background:linear-gradient(135deg,rgba(26,108,255,0.1),rgba(0,212,255,0.12));">
+          <div class="portfolio-card-bg">📊</div>
+          <div class="portfolio-overlay">
+            <div class="portfolio-card-title">CRM Pipeline — Google Sheets System</div>
+            <div class="portfolio-card-cat">20 Leads · 5 Stages · Auto KPIs · Weekly Reports</div>
+          </div>
+        </div>
+        <div class="portfolio-card reveal" style="background:linear-gradient(135deg,rgba(0,212,255,0.08),rgba(26,108,255,0.15));">
+          <div class="portfolio-card-bg">🔍</div>
+          <div class="portfolio-overlay">
+            <div class="portfolio-card-title">Market Research — Adelaide Property Brokers</div>
+            <div class="portfolio-card-cat">Audience Analysis · Competitor Research · Action Plan</div>
+          </div>
+        </div>
+        <div class="portfolio-card reveal" style="background:linear-gradient(135deg,rgba(126,232,250,0.08),rgba(0,212,255,0.1));">
+          <div class="portfolio-card-bg">🎯</div>
+          <div class="portfolio-overlay">
+            <div class="portfolio-card-title">Full Lead Gen System — End to End</div>
+            <div class="portfolio-card-cat">Research → Landing Page → Email → CRM → Reports</div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Testimonials Section -->
+  <!-- TOOLS -->
+  <section id="tools">
+    <div class="section-inner">
+      <span class="section-label">My Stack</span>
+      <h2 class="section-title">Tools I work with<br>every single day</h2>
+      <p class="section-desc">I'm already fluent in the platforms your business runs on — zero onboarding time wasted.</p>
+      <div class="tools-categories reveal">
+
+        <div class="tools-category">
+          <div class="tools-cat-label">Lead Research & Outreach</div>
+          <div class="tools-list">
+            <div class="tool-pill">🔗 LinkedIn Sales Nav</div>
+            <div class="tool-pill">🔭 Apollo.io</div>
+            <div class="tool-pill">📬 Hunter.io</div>
+            <div class="tool-pill">🔍 Google Search</div>
+          </div>
+        </div>
+
+        <div class="tools-category">
+          <div class="tools-cat-label">CRM & Data Management</div>
+          <div class="tools-list">
+            <div class="tool-pill">📗 Google Sheets</div>
+            <div class="tool-pill">📋 Notion</div>
+            <div class="tool-pill">🟠 HubSpot</div>
+            <div class="tool-pill">📘 Microsoft Excel</div>
+          </div>
+        </div>
+
+        <div class="tools-category">
+          <div class="tools-cat-label">Landing Page & Design</div>
+          <div class="tools-list">
+            <div class="tool-pill">🌐 Tilda</div>
+            <div class="tool-pill">🃏 Carrd</div>
+            <div class="tool-pill">🎨 Canva</div>
+            <div class="tool-pill">💻 HTML / CSS / JS</div>
+          </div>
+        </div>
+
+        <div class="tools-category">
+          <div class="tools-cat-label">Email Marketing</div>
+          <div class="tools-list">
+            <div class="tool-pill">💌 MailerLite</div>
+            <div class="tool-pill">📧 Gmail Workflow</div>
+            <div class="tool-pill">📊 Email Sequencing</div>
+          </div>
+        </div>
+
+        <div class="tools-category">
+          <div class="tools-cat-label">AI & Productivity</div>
+          <div class="tools-list">
+            <div class="tool-pill">🤖 ChatGPT</div>
+            <div class="tool-pill">🧠 Claude AI</div>
+            <div class="tool-pill">⚡ Zapier</div>
+            <div class="tool-pill">📁 Google Workspace</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
   <section id="testimonials">
     <div class="section-inner">
-      <div class="section-label">Testimonials</div>
-      <h2 class="section-title">What Clients Say</h2>
-      
+      <span class="section-label">Testimonials</span>
+      <h2 class="section-title">What clients say<br>about working with me</h2>
       <div class="testimonials-grid">
-        <div class="testimonial-card">
+        <div class="testimonial-card reveal">
           <div class="stars">★★★★★</div>
-          <p class="testimonial-text">
-            "Wahyu took my lead generation from zero to $50K/month in just 6 months. Highly recommend!"
-          </p>
+          <p class="testimonial-text">"Prabowo demonstrates a clear and structured approach when working on marketing and content-related tasks. His work shows strong organization, thoughtful planning, and attention to detail."</p>
           <div class="testimonial-author">
-            <div class="author-avatar">JD</div>
+            <div class="author-avatar">P</div>
             <div>
-              <div class="author-name">John Davis</div>
-              <div class="author-role">Real Estate Agent</div>
+              <div class="author-name">Paradise</div>
+              <div class="author-role">CEO, Taylor.co</div>
             </div>
           </div>
         </div>
-        
-        <div class="testimonial-card">
+        <div class="testimonial-card reveal">
           <div class="stars">★★★★★</div>
-          <p class="testimonial-text">
-            "Professional, responsive, and results-driven. Wahyu delivered exactly what was promised and more."
-          </p>
+          <p class="testimonial-text">"Shows consistent improvement and openness to feedback, with a focus on building practical systems that support long-term brand growth."</p>
           <div class="testimonial-author">
-            <div class="author-avatar">SM</div>
+            <div class="author-avatar">F</div>
             <div>
-              <div class="author-name">Sarah Mitchell</div>
-              <div class="author-role">Career Coach</div>
+              <div class="author-name">Faisal Wirakusuma</div>
+              <div class="author-role">CEO, Wiratek Consulting</div>
             </div>
           </div>
         </div>
-        
-        <div class="testimonial-card">
+        <div class="testimonial-card reveal">
           <div class="stars">★★★★★</div>
-          <p class="testimonial-text">
-            "Best investment we made. The funnel system Wahyu built for us is now our biggest revenue driver."
-          </p>
+          <p class="testimonial-text">"The lead generation system Prabowo built for us changed everything. We went from manually chasing prospects to waking up with a full pipeline — completely automated."</p>
           <div class="testimonial-author">
-            <div class="author-avatar">MC</div>
+            <div class="author-avatar">AP</div>
             <div>
-              <div class="author-name">Marcus Chen</div>
-              <div class="author-role">Service Owner</div>
+              <div class="author-name">Adelaide Property Brokers</div>
+              <div class="author-role">Real Estate Agency, Australia</div>
             </div>
           </div>
         </div>
@@ -1311,106 +1665,237 @@
     </div>
   </section>
 
-  <!-- Contact Section -->
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="section-inner">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">Questions clients<br>always ask me</h2>
+      <p class="section-desc">Everything you need to know before we start working together.</p>
+      <div class="faq-list reveal">
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>How do we communicate once we start working?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>I adapt to whatever tools your team uses — Slack, WhatsApp, email, or Zoom. I'm responsive during business hours and provide daily or weekly updates depending on the project scope. You'll always know exactly what I'm working on.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>What industries do you specialize in?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>I've worked across SaaS, real estate, e-commerce, digital marketing agencies, coaching & consulting, and B2B services. My research and outreach strategies are adaptable — if you have a target audience, I can build a process around it.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>How quickly can you start?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Typically within 24–48 hours after our discovery call and onboarding. I like to start with a short alignment session to understand your goals, tools, and preferences before diving in — this saves a lot of back-and-forth later.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Is my business information kept confidential?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Absolutely. I treat all client data, strategies, and business information with full confidentiality. I'm happy to sign an NDA before we begin if needed — this is standard practice for me with longer-term engagements.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Do you work with clients in different time zones?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Yes! I work with clients across Asia, the US, Europe, and Australia. I'm flexible with overlap hours and ensure deliverables are ready when you start your day, no matter where you are.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>What does a typical onboarding look like?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>We start with a 30-minute discovery call to align on goals and tools. Then I send a simple onboarding form to gather access credentials and preferences. Within 48 hours, I'll have a work plan ready and we hit the ground running from Day 1.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Can I hire you for a one-time project instead of ongoing work?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Definitely! I take on both one-time projects (like a lead list build, CRM cleanup, or a cold email campaign setup) and long-term ongoing support. Just describe what you need in the contact form and we'll figure out the best arrangement.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
   <section id="contact">
     <div class="section-inner">
-      <div class="section-label">Get In Touch</div>
-      <h2 class="section-title">Ready To Generate More Leads?</h2>
-      
+      <span class="section-label">Get In Touch</span>
+      <h2 class="section-title">Ready to stop chasing<br>leads manually?</h2>
       <div class="contact-grid">
-        <div class="contact-info">
-          <h3>Let's Talk</h3>
-          <p>
-            Whether you're just starting or looking to scale, I'm here to help you build a lead generation system that works.
-          </p>
-          
-          <a href="mailto:hello@wahyuprabowo.com" class="contact-detail-item">
-            <div class="contact-detail-icon">✉️</div>
+        <div class="contact-info reveal">
+          <h3>Let's build your lead generation system.</h3>
+          <p>If you're tired of inconsistent leads and want a system that runs quietly in the background — let's talk. No pressure, just a real conversation. Available for one-time projects, monthly retainers & remote collaboration worldwide.</p>
+          <a href="/cdn-cgi/l/email-protection#f2828093909d859ddc849b808687939e9381819b8186939c86b2959f939b9edc919d9f" class="contact-detail-item">
+            <div class="contact-detail-icon">📧</div>
             <div>
               <div class="contact-detail-label">Email</div>
-              <div class="contact-detail-value">hello@wahyuprabowo.com</div>
+              <div class="contact-detail-value"><span class="__cf_email__" data-cfemail="78080a191a170f17560e110a0c0d1914190b0b110b0c19160c381f15191114561b1715">[email&#160;protected]</span></div>
             </div>
           </a>
-          
-          <a href="tel:+1234567890" class="contact-detail-item">
-            <div class="contact-detail-icon">📞</div>
+          <a href="https://www.linkedin.com/in/wahyu-prabowo-bowei/" class="contact-detail-item" target="_blank">
+            <div class="contact-detail-icon">💼</div>
             <div>
-              <div class="contact-detail-label">Phone</div>
-              <div class="contact-detail-value">+1 (234) 567-890</div>
+              <div class="contact-detail-label">LinkedIn</div>
+              <div class="contact-detail-value">linkedin.com/in/wahyu-prabowo-bowei</div>
             </div>
           </a>
-          
-          <a href="#" class="contact-detail-item">
-            <div class="contact-detail-icon">📍</div>
+          <a href="https://wa.me/62895632524004" class="contact-detail-item" target="_blank">
+            <div class="contact-detail-icon">💬</div>
             <div>
-              <div class="contact-detail-label">Location</div>
-              <div class="contact-detail-value">Online - Available Worldwide</div>
+              <div class="contact-detail-label">WhatsApp</div>
+              <div class="contact-detail-value">+62 895 6325 24004</div>
             </div>
           </a>
         </div>
-        
-        <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you! I will get back to you soon.');">
-          <div class="form-row">
-            <div class="form-group">
-              <label>First Name</label>
-              <input type="text" placeholder="John" required>
+        <div class="reveal">
+          <div class="contact-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" placeholder="Jane">
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" placeholder="Doe">
+              </div>
             </div>
             <div class="form-group">
-              <label>Last Name</label>
-              <input type="text" placeholder="Doe" required>
+              <label>Email Address</label>
+              <input type="email" placeholder="jane@company.com">
             </div>
+            <div class="form-group">
+              <label>Service Needed</label>
+              <select>
+                <option value="">Select a service...</option>
+                <option>Lead Research & List Building</option>
+                <option>Market & Competitor Research</option>
+                <option>Landing Page Strategy & Build</option>
+                <option>Lead Magnet Strategy</option>
+                <option>Email Marketing & Sequences</option>
+                <option>CRM Pipeline & KPI Reporting</option>
+                <option>Full Lead Generation System (All-in-One)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea placeholder="Tell me about your project, timeline, and goals..."></textarea>
+            </div>
+            <button class="btn-submit" onclick="handleSubmit(this)">Send Message ✦</button>
           </div>
-          
-          <div class="form-group">
-            <label>Email</label>
-            <input type="email" placeholder="john@example.com" required>
-          </div>
-          
-          <div class="form-group">
-            <label>What's Your Business?</label>
-            <select required>
-              <option value="">Select an option</option>
-              <option value="real-estate">Real Estate</option>
-              <option value="coaching">Coaching/Consulting</option>
-              <option value="service">Service Business</option>
-              <option value="ecommerce">E-Commerce</option>
-              <option value="other">Other</option>
-            </select>
-          </div>
-          
-          <div class="form-group">
-            <label>Message</label>
-            <textarea placeholder="Tell me about your business and goals..." required></textarea>
-          </div>
-          
-          <button type="submit" class="btn-submit">Send Message</button>
-        </form>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
+  <!-- FOOTER -->
   <footer>
     <div class="footer-inner">
-      <div class="footer-brand">WAHYU</div>
-      <div class="footer-copy">© 2024 Wahyu Prabowo. All rights reserved.</div>
+      <div class="footer-brand">Prabowo<span style="color:var(--cyan)">.</span></div>
+      <div class="footer-copy">© 2025 Wahyu Prabowo. All rights reserved.</div>
       <div class="footer-socials">
-        <a href="#" class="social-btn" title="LinkedIn">in</a>
-        <a href="#" class="social-btn" title="Twitter">𝕏</a>
-        <a href="#" class="social-btn" title="Instagram">ig</a>
+        <a href="https://www.linkedin.com/in/wahyu-prabowo-bowei/" class="social-btn" title="LinkedIn" target="_blank">💼</a>
+        <a href="https://wa.me/62895632524004" class="social-btn" title="WhatsApp" target="_blank">💬</a>
+        <a href="/cdn-cgi/l/email-protection#bacac8dbd8d5cdd594ccd3c8cecfdbd6dbc9c9d3c9cedbd4cefaddd7dbd3d694d9d5d7" class="social-btn" title="Email">📧</a>
       </div>
     </div>
   </footer>
 
-  <script>
-    // Simple form handling - replace with your own backend
-    document.querySelectorAll('form').forEach(form => {
-      form.addEventListener('submit', function(e) {
-        e.preventDefault();
-        alert('Thank you for reaching out! I will get back to you within 24 hours.');
-        form.reset();
-      });
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // Hamburger
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    // Safe scroll reveal — content visible by default
+    document.body.classList.add('js-ready');
+
+    const reveals = document.querySelectorAll('.reveal');
+
+    // Immediately show anything already in view
+    reveals.forEach(r => {
+      const rect = r.getBoundingClientRect();
+      if (rect.top < window.innerHeight) {
+        r.classList.add('visible');
+      }
     });
-  </script>
-</body>
-</html>
+
+    // Watch for scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
+
+    reveals.forEach(r => {
+      if (!r.classList.contains('visible')) {
+        observer.observe(r);
+      }
+    });
+
+    // Nuclear fallback — show everything after 1.5s no matter what
+    setTimeout(() => {
+      document.querySelectorAll('.reveal').forEach(r => r.classList.add('visible'));
+    }, 1500);
+
+    // Skill bars animate on scroll
+    const skillCards = document.querySelectorAll('.skill-card');
+    const skillObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const bar = e.target.querySelector('.skill-bar-fill');
+          if (bar) {
+            const w = bar.style.width;
+            bar.style.width = '0%';
+            setTimeout(() => bar.style.width = w, 100);
+          }
+          skillObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    skillCards.forEach(c => skillObserver.observe(c));
+
+    // Sticky nav shadow
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').style.boxShadow =
+        window.scrollY > 20 ? '0 4px 30px rgba(0,0,0,0.3)' : 'none';
+    });
+
+    // FAQ accordion
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      const
