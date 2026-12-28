@@ -28,5 +28,12 @@
 <div id="toast" role="status" hidden></div>
 <script src="assets/banner.js"></script>
 <script src="assets/site.js"></script>
+<!-- Visitor counter: https://pan-bowei.goatcounter.com -->
+<script>
+  // count every menu and research story as its own page
+  window.goatcounter = { path: () => location.pathname + location.hash.replace('#home', '') };
+  addEventListener('hashchange', () => window.goatcounter.count?.());
+</script>
+<script data-goatcounter="https://pan-bowei.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
