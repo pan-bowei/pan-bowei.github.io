@@ -3,6 +3,84 @@
     "title": "Primary selection in reputation-based PBFT",
     "when": "2025",
     "text": "PBFT needs one leader at a time. I look at what goes wrong when nodes choose that leader by reputation, but do not all hold the same scores.",
-    "show": true
+    "show": true,
+    "story": [
+      {
+        "_block": "heading",
+        "text": "A group that must agree"
+      },
+      {
+        "_block": "text",
+        "text": "Imagine a notebook that is shared by many computers. Every computer holds its own copy. Before anyone writes something new in it, the whole group must agree, so that all the copies stay the same.\nThat sounds easy, but some computers can break, and some may even lie. PBFT (Practical Byzantine Fault Tolerance) is a well-known method that lets the honest computers agree anyway, as long as fewer than one third of the group is faulty."
+      },
+      {
+        "_block": "video",
+        "video": "images/pbft-in-motion.mp4",
+        "poster": "images/pbft-in-motion.jpg",
+        "caption": "PBFT in motion. The leader (orange) sends a proposal. The others check it with each other, and then they all commit together."
+      },
+      {
+        "_block": "heading",
+        "text": "Why the leader matters"
+      },
+      {
+        "_block": "text",
+        "text": "PBFT works with one leader at a time, called the primary. The leader proposes what to write next, and the others check it. If the leader is slow or dishonest, the whole group suffers.\nSo it makes sense to choose the leader by reputation. Computers that behaved well get a higher score, and each computer votes for the one it trusts most. It is like choosing a team captain by looking at how everyone played before."
+      },
+      {
+        "_block": "heading",
+        "text": "The problem: the scores do not match"
+      },
+      {
+        "_block": "text",
+        "text": "In a real network, the computers do not always hold the same scores. Then they do not all trust the same candidate, and their votes spread out. A candidate becomes the leader only when it gets enough votes, so three things can happen."
+      },
+      {
+        "_block": "figure",
+        "image": "images/three-outcomes.svg",
+        "alt": "Three bar charts of votes. Success: one bar passes the line. Collision: two bars pass. Livelock: no bar passes.",
+        "caption": "Each bar is one candidate, and its height is the number of votes. The dashed line is the number of votes needed to become the leader."
+      },
+      {
+        "_block": "text",
+        "text": "Success: exactly one candidate passes the line, and the group has its leader.\nCollision: two or more candidates pass the line, so the group has more than one leader at the same time.\nLivelock: nobody passes the line. The computers are busy voting, but the group does not move forward."
+      },
+      {
+        "_block": "heading",
+        "text": "How often does it go wrong?"
+      },
+      {
+        "_block": "text",
+        "text": "Take a group of 100 computers with 5 faulty ones and 15 candidates. In the worst case, when the honest votes are spread completely at random, the group finds exactly one leader less than half of the time."
+      },
+      {
+        "_block": "figure",
+        "image": "images/how-often.svg",
+        "alt": "Success 44.8 percent, livelock 39.7 percent, collision 15.5 percent.",
+        "caption": "Exact probabilities for 100 computers, 5 faulty ones and 15 candidates, when votes are random."
+      },
+      {
+        "_block": "text",
+        "text": "The work also shows when a collision can never happen. If the group is small compared with the number of faulty computers, there are simply not enough honest votes for two leaders. For the readers who like formulas: this is when n < 5f + 2, where n is the size of the group and f is the number of faulty computers."
+      },
+      {
+        "_block": "heading",
+        "text": "Try it yourself"
+      },
+      {
+        "_block": "text",
+        "text": "You can change the numbers in the simulator, run an election, and see what happens to the group."
+      },
+      {
+        "_block": "button",
+        "label": "Open the simulator",
+        "link": "https://pan-bowei.github.io/CollisionSimulator-Problem/"
+      },
+      {
+        "_block": "button",
+        "label": "See the paper",
+        "link": "https://edas.info/showPaper.php?m=1571276567"
+      }
+    ]
   }
 ]

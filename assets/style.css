@@ -68,3 +68,16 @@ button{cursor:pointer}
 .foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 @media(max-width:700px){.about,.row,.publications .row{grid-template-columns:minmax(0,1fr)}.pick select{flex:1}.about img{width:150px;height:150px;order:-1}}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:10;padding:12px 18px;border-radius:8px;background:var(--ink);color:#fff}
+
+/* Research stories */
+.row h3 a{color:inherit;text-decoration-color:#a9a9c2;text-underline-offset:3px}.row h3 a:hover{color:var(--blue)}
+.star-banner.small h1.long{font-size:clamp(32px,3.9vw,52px);max-width:12em}
+.story{max-width:760px;margin:auto;line-height:1.75}
+.story p{margin:0 0 1em;text-wrap:pretty}
+.story .lead{font-size:1.1875rem;line-height:1.6;color:var(--soft)}
+#page .story h2{font-size:clamp(22px,2.4vw,26px);margin:1.7em 0 .5em}
+.story figure{margin:1.8em 0}
+.story figure img,.story video,.story iframe{display:block;width:100%;height:auto;border:0;border-radius:8px}
+.story iframe,.story video{aspect-ratio:16/9;background:var(--night)}
+.story figcaption{margin-top:10px;font-size:.9375rem;line-height:1.5;color:var(--soft)}
+.story .go{margin:0 8px 12px 0;display:inline-block}.story .back{margin:2em 0 0;padding-top:1.4em;border-top:1px solid var(--line);font-weight:600}
