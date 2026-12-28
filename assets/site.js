@@ -18,14 +18,27 @@ const nice = w => /^\d{4}-\d\d-\d\d$/.test(w || '') ? new Date(w + 'T00:00').toL
 function people(s) {
   return esc(s).split(esc(data.profile.name)).join(`<b>${esc(data.profile.name)}</b>`);
 }
+/* Formulas: $...$ inside a sentence, $$...$$ on its own line, \$ for a normal dollar sign */
+const FORMULA = /\\\$|\$\$([\s\S]+?)\$\$|\$(?!\s)((?:[^$\\]|\\[\s\S])+?)\$(?!\d)/g;
+function tex(s) {
+  let out = '', last = 0;
+  s = String(s ?? '');
+  for (const m of s.matchAll(FORMULA)) {
+    const code = m[1] ?? m[2];
+    out += esc(s.slice(last, m.index));
+    out += code === undefined ? '$' : window.katex && !/\s$/.test(m[2] || '') ? katex.renderToString(code.trim(), { displayMode: m[1] !== undefined, throwOnError: false }) : esc(m[0]);
+    last = m.index + m[0].length;
+  }
+  return out + esc(s.slice(last));
+}
 /* Research stories: a topic with a story gets its own page, #read-title-of-the-topic */
 const slug = x => 'read-' + String(x.title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const hasStory = x => (x.story || []).length > 0;
 const file = s => /^(https?:\/\/|\/?images\/)/i.test(s || '') ? s : '';
-const paras = s => String(s || '').split(/\n+/).filter(t => t.trim()).map(t => `<p>${esc(t)}</p>`).join('');
-const caption = b => b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : '';
+const paras = s => String(s || '').replace(/\$\$[\s\S]+?\$\$/g, m => m.replace(/\n/g, ' ')).split(/\n+/).filter(t => t.trim()).map(t => `<p>${tex(t)}</p>`).join('');
+const caption = b => b.caption ? `<figcaption>${tex(b.caption)}</figcaption>` : '';
 const PARTS = {
-  heading: b => `<h2>${esc(b.text)}</h2>`,
+  heading: b => `<h2>${tex(b.text)}</h2>`,
   text: b => paras(b.text),
   figure: b => file(b.image) ? `<figure><img src="${esc(b.image)}" alt="${esc(b.alt || b.caption)}" loading="lazy">${caption(b)}</figure>` : '',
   video: b => {
@@ -36,14 +49,14 @@ const PARTS = {
   button: b => url(b.link) ? `<p class="go"><a class="btn" href="${esc(b.link)}">${esc(b.label || 'Open')}</a></p>` : ''
 };
 function story(x) {
-  return `<article class="story"><p class="lead">${esc(x.text)}</p>${x.story.map(b => (PARTS[b._block] || (() => ''))(b)).join('')}<p class="back"><a href="#research">← All research</a></p></article>`;
+  return `<article class="story"><p class="lead">${tex(x.text)}</p>${x.story.map(b => (PARTS[b._block] || (() => ''))(b)).join('')}<p class="back"><a href="#research">← All research</a></p></article>`;
 }
 function row(k, x) {
   const links = Object.keys(LINKS).filter(f => url(x[f])).map(f => `<a class="btn" href="${esc(x[f])}">${LINKS[f]}</a>`);
   const read = k === 'research' && hasStory(x) ? '#' + slug(x) : '';
   if (read) links.unshift(`<a class="btn" href="${read}">Read the story</a>`);
   if (k === 'publications') links.push(`<button type="button" class="btn" data-bib="${data.publications.indexOf(x)}">Copy BibTeX</button>`);
-  const info = k === 'publications' ? [people(x.authors || ''), [x.venue, x.kind].filter(Boolean).map(esc).join(' · ')] : [esc(x.text), [x.role, x.org].filter(Boolean).map(esc).join(', ')];
+  const info = k === 'publications' ? [people(x.authors || ''), [x.venue, x.kind].filter(Boolean).map(esc).join(' · ')] : [k === 'research' ? tex(x.text) : esc(x.text), [x.role, x.org].filter(Boolean).map(esc).join(', ')];
   const papers = k === 'students' ? (x.papers || []).filter(p => p.title || url(p.link)) : [];
   const out = papers.length ? `<p><b>${papers.length > 1 ? 'Papers' : 'Paper'}</b></p><ul class="papers">${papers.map(p => `<li>${url(p.link) ? `<a href="${esc(p.link)}">${esc(p.title || p.link)}</a>` : esc(p.title)}</li>`).join('')}</ul>` : '';
   const left = esc(nice(x.when));
@@ -107,11 +120,18 @@ let timer;
 function toast(text) { const t = $('toast'); t.textContent = text; t.hidden = false; clearTimeout(timer); timer = setTimeout(() => t.hidden = true, 3000); }
 function copy(text, ok) { navigator.clipboard.writeText(text).then(() => toast(ok), () => toast('Your browser did not allow copying.')); }
 
+function loadKatex() {
+  const css = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'assets/katex/katex.min.css' });
+  const js = Object.assign(document.createElement('script'), { src: 'assets/katex/katex.min.js' });
+  document.head.append(css, js);
+  return new Promise(done => { js.onload = js.onerror = done; });
+}
 const load = (k, empty) => fetch(`data/${k}.json`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : empty).catch(() => empty).then(v => v || empty);
 (async () => {
   const keys = Object.keys(NAMES), [profile, ...lists] = await Promise.all([load('profile', { name: 'Wahyu Adi Prabowo' }), ...keys.map(k => load(k, []))]);
   data = { profile };
   keys.forEach((k, i) => data[k] = lists[i]);
+  if (JSON.stringify(data.research).includes('$')) await loadKatex();   // only when there is a formula
   drawSite();
 })();
 }

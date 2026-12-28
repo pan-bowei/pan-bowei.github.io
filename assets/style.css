@@ -81,3 +81,4 @@ button{cursor:pointer}
 .story iframe,.story video{aspect-ratio:16/9;background:var(--night)}
 .story figcaption{margin-top:10px;font-size:.9375rem;line-height:1.5;color:var(--soft)}
 .story .go{margin:0 8px 12px 0;display:inline-block}.story .back{margin:2em 0 0;padding-top:1.4em;border-top:1px solid var(--line);font-weight:600}
+.katex{font-size:1.08em}.katex-display{overflow-x:auto;overflow-y:hidden;margin:1.2em 0;padding:4px 0}
