@@ -25,7 +25,7 @@ function row(k, x) {
   const papers = k === 'students' ? (x.papers || []).filter(p => p.title || url(p.link)) : [];
   const out = papers.length ? `<p><b>${papers.length > 1 ? 'Papers' : 'Paper'}</b></p><ul class="papers">${papers.map(p => `<li>${url(p.link) ? `<a href="${esc(p.link)}">${esc(p.title || p.link)}</a>` : esc(p.title)}</li>`).join('')}</ul>` : '';
   const left = esc(nice(x.when));
-  return `<article class="row"><div class="when">${left}</div><div><h3>${esc(x.title)}</h3>${info.filter(Boolean).map(t => `<p>${t}</p>`).join('')}${out}${links.length ? `<div class="acts">${links.join('')}</div>` : ''}</div></article>`;
+  return `<article class="row${left ? '' : ' nodate'}">${left ? `<div class="when">${left}</div>` : ''}<div><h3>${esc(x.title)}</h3>${info.filter(Boolean).map(t => `<p>${t}</p>`).join('')}${out}${links.length ? `<div class="acts">${links.join('')}</div>` : ''}</div></article>`;
 }
 const block = (title, k, list, more = '') => list.length ? `<section class="${k}">${title ? `<h2>${title}</h2>` : ''}${list.map(x => row(k, x)).join('')}${more}</section>` : '';
 const photo = () => { const p = data.profile; return p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}">` : ''; };
