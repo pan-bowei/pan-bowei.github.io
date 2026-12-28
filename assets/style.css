@@ -47,7 +47,7 @@ button{cursor:pointer}
 #page .news .when{color:var(--news);font-weight:600}
 #page h2{font-size:clamp(26px,3vw,32px);font-weight:800;margin-bottom:26px}
 .about{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:start}
-.about p{margin:0 0 1em;max-width:72ch;font-size:1rem;white-space:pre-line}
+.bio p{margin:0 0 .8em;line-height:1.7;text-wrap:pretty}.bio p:last-child{margin:0}
 .about img{width:220px;height:220px;object-fit:cover;border-radius:50%}
 .row{display:grid;grid-template-columns:170px 1fr;gap:4px 28px;padding:20px 0;border-top:1px solid var(--line)}
 .row:first-of-type{border-top:0;padding-top:0}
