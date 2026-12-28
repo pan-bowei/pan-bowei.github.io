@@ -91,6 +91,10 @@ content:
     label: Title
     type: string
     required: true
+  - name: when
+    label: Year
+    type: string
+    description: For example 2026, or 2024 – present
   - name: text
     label: Summary
     type: text
