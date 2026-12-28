@@ -61,7 +61,7 @@ function drawSite() {
   window.setBg?.(p.bg);
   if (at === 'home') {
     const stars = live('publications').filter(x => x.star);
-    $('page').innerHTML = `<section><div class="about"><div><h2>Biography</h2><p>${esc(p.bio)}</p></div></div></section>`
+    $('page').innerHTML = `<section class="bio"><h2>Biography</h2>${String(p.bio || '').split(/\n+/).filter(t => t.trim()).map(t => `<p>${esc(t)}</p>`).join('')}</section>`
       + block('Latest news', 'news', live('news').slice(0, 5))
       + block('Highlighted publications', 'publications', stars, '<p class="more"><a href="#publications">All publications</a></p>');
   } else $('page').innerHTML = at === 'contact' ? contact() : at === 'publications' ? publications() : block('', at, live(at));
