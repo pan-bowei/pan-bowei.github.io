@@ -102,6 +102,61 @@ content:
     label: Link
     type: string
     description: Start with https://
+  - name: story
+    label: Story page
+    type: block
+    list: true
+    description: Optional. Add parts in the order people should read them. With at least one part, the title becomes a link to its own page.
+    blocks:
+    - name: heading
+      label: Heading
+      fields:
+      - name: text
+        label: Heading
+        type: string
+    - name: text
+      label: Text
+      fields:
+      - name: text
+        label: Text
+        type: text
+        description: Start a new line for a new paragraph.
+    - name: figure
+      label: Figure
+      fields:
+      - name: image
+        label: Image
+        type: image
+      - name: caption
+        label: Caption
+        type: string
+      - name: alt
+        label: What the image shows
+        type: string
+        description: One sentence for people who cannot see the image.
+    - name: video
+      label: Video
+      fields:
+      - name: video
+        label: Video link
+        type: string
+        description: A YouTube link, or a file such as images/my-video.mp4
+      - name: caption
+        label: Caption
+        type: string
+      - name: poster
+        label: First picture (optional)
+        type: image
+    - name: button
+      label: Button
+      fields:
+      - name: label
+        label: Button text
+        type: string
+      - name: link
+        label: Link
+        type: string
+        description: Start with https://
   - name: show
     label: Show on website
     type: boolean
