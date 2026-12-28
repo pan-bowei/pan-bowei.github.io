@@ -1,8 +1,8 @@
 [
   {
     "title": "Primary selection in reputation-based PBFT",
+    "when": "2025",
     "text": "PBFT needs one leader at a time. I look at what goes wrong when nodes choose that leader by reputation, but do not all hold the same scores.",
-    "link": "",
     "show": true
   }
 ]
