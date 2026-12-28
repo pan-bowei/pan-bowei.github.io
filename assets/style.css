@@ -1,0 +1,69 @@
+:root{color-scheme:light;--night:#07060d;--ink:#14132b;--soft:#5a5975;--line:#dcdce8;--blue:#2443c4;--orange:#ffb37a;--tint:#eef1ff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Hanken Grotesk","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0;text-wrap:balance}
+a{color:var(--blue)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #ff8a3d;outline-offset:2px}
+.wrap{max-width:1140px;margin:auto;padding-inline:24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:6px;background:var(--paper,#fff);text-decoration:none;font-weight:600;color:var(--ink)}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ---------- LOOKS: the colours come from the banner ---------- */
+#site{--paper:#fff;--band:#eef1ff;--news:#0b7049;background:var(--paper);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;font-size:1.1875rem}
+.top{background:var(--night);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:4px 20px;min-height:70px;flex-wrap:wrap}
+.top a{color:#fff;text-decoration:none}
+.top .me{font-weight:800;font-size:20px;margin-right:auto;padding-block:10px}
+#nav{display:flex;flex-wrap:wrap}
+#nav a{padding:10px 7px;font-size:1.1875rem;color:#d6d5e8;display:inline-grid;justify-items:center;border-bottom:3px solid transparent}
+#nav a:hover{color:#fff}#nav a[aria-current]{color:#fff;font-weight:800;border-color:var(--orange)}
+#nav a::after{content:attr(data-t);height:0;overflow:hidden;visibility:hidden;font-weight:800} /* keeps room for the bold text, so nothing moves */
+#menu{display:none;min-height:44px;padding:0 14px;border:1px solid #ffffff50;border-radius:6px;background:none;color:#fff}
+@media(min-width:996px) and (max-width:1140px){#nav a{font-size:1.0625rem;padding-inline:4px}}
+@media(max-width:995px){#menu{display:block}#nav{display:none;width:100%;padding-bottom:12px}#nav.open{display:grid;grid-template-columns:1fr 1fr}#nav a{justify-items:start}}
+@font-face{font-family:"Cormorant Garamond";font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-600.woff2) format("woff2")}
+.star-banner{position:relative;min-height:clamp(440px,62vh,580px);min-height:clamp(440px,62svh,580px);display:flex;align-items:center;overflow:hidden;background:var(--night);color:#fff}
+.star-banner canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.star-banner .bg{filter:blur(1.6px);transform:scale(1.06);transition:transform .5s ease-out}
+.star-banner::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07060dd9 0,#07060d80 45%,transparent 75%),linear-gradient(0deg,#07060dcc 0,transparent 30%)}
+.star-banner .content{position:relative;width:100%;padding-block:56px}
+.star-banner h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(36px,6vw,64px);font-weight:600;line-height:1.02;max-width:11em}
+.star-banner .zh{font:500 clamp(22px,3vw,32px)/1.3 "Noto Sans TC",sans-serif;margin:10px 0 0;color:var(--orange)}
+.star-banner .role{margin:18px 0 0;font-weight:600}
+.star-banner .tag{margin:6px 0 26px;max-width:32em;color:#e4e3f1;font-size:1.3125rem}
+.star-banner .btn{margin:0 8px 8px 0}.star-banner .btn.main{background:var(--orange);border-color:var(--orange);color:#2a1220}
+.star-banner .btn:not(.main){background:#07060d99;color:#fff;border-color:#ffffff66}
+.intro{display:flex;align-items:center;gap:40px}
+.intro img{flex:none;object-fit:cover;border-radius:50%;width:220px;height:220px;border:3px solid var(--orange)}
+#hero:has(.intro){max-width:none;padding-inline:max(24px,4vw)}
+.intro h1{max-width:none;font-size:clamp(36px,5vw,76px)}.intro .tag{max-width:25em}
+@media(max-width:700px){.intro h1{font-size:clamp(32px,10.6vw,58px)}.intro{flex-direction:column;align-items:flex-start;gap:20px}.intro img{width:130px;height:130px;order:0}}
+.star-banner.small{min-height:230px}.star-banner.small .content{padding-block:32px}.star-banner.small h1{font-size:clamp(44px,6vw,70px)}.star-banner.small .tag{margin-bottom:0}
+#page{flex:1}#page section{padding-block:56px;padding-inline:max(24px,calc((100% - 1092px)/2))}#page section:nth-child(even){background:var(--band)}
+#page .news .when{color:var(--news);font-weight:600}
+#page h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:26px}
+.about{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:start}
+.about p{margin:0 0 1em;max-width:62ch;font-size:1.25rem;white-space:pre-line}
+.about img{width:220px;height:220px;object-fit:cover;border-radius:50%}
+.row{display:grid;grid-template-columns:170px 1fr;gap:4px 28px;padding:20px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0;padding-top:0}
+.row .when{color:var(--soft);font-variant-numeric:tabular-nums}
+.row h3{font-size:1.4375rem;line-height:1.25}.row p{margin:6px 0 0;max-width:68ch;color:var(--soft)}
+.row p b{color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.acts .btn{min-height:46px;padding:0 16px;font-size:1.0625rem;color:var(--blue)}
+.publications .row{grid-template-columns:64px minmax(0,1fr);gap:0 20px;padding:18px 0;line-height:1.45}
+.publications .row h3{font-size:clamp(1.125rem,1.86vw,1.3125rem);text-wrap:pretty}.publications .row p{margin-top:3px;max-width:none}
+.publications .acts{margin-top:9px}.publications .acts .btn{min-height:40px}
+.pick{display:flex;align-items:center;gap:12px;margin-bottom:26px;font-weight:600}
+.pick select{min-height:48px;padding:0 14px;border:1px solid #a9a9c2;border-radius:6px;background:#fff;font-size:1.1875rem}
+.papers{margin:4px 0 0;padding-left:20px}.papers li{padding:4px 0}
+.more{margin:22px 0 0;font-weight:600}
+.foot{background:var(--night);color:#c9c8dc;padding-block:32px;font-size:1.0625rem}.foot a{color:#fff}
+.foot #footmail{display:flex;flex-wrap:wrap;gap:4px 24px}.foot a,.row a{overflow-wrap:anywhere}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:700px){.about,.row,.publications .row{grid-template-columns:minmax(0,1fr)}.pick select{flex:1}.about img{width:150px;height:150px;order:-1}}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:10;padding:12px 18px;border-radius:8px;background:var(--ink);color:#fff}
