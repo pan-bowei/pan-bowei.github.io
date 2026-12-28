@@ -1,0 +1,294 @@
+media:
+  input: images
+  output: images
+content:
+- name: profile
+  label: Profile
+  type: file
+  path: data/profile.json
+  format: json
+  fields:
+  - name: name
+    label: Name
+    type: string
+    required: true
+  - name: zh
+    label: Chinese name
+    type: string
+    description: Leave empty to hide it.
+  - name: role
+    label: Position
+    type: string
+  - name: tag
+    label: Opening line
+    type: string
+  - name: bio
+    label: Biography
+    type: text
+  - name: photo
+    label: Photo
+    type: image
+  - name: bg
+    label: Banner background
+    type: select
+    options:
+      values:
+      - value: servers
+        label: Server room
+      - value: blocks
+        label: Blocks
+      - value: lights
+        label: Soft lights
+  - name: email
+    label: Main email
+    type: string
+  - name: email2
+    label: Second email
+    type: string
+    description: Leave empty to hide it.
+  - name: scholar
+    label: Google Scholar link
+    type: string
+  - name: orcid
+    label: ORCID link
+    type: string
+  - name: linkedin
+    label: LinkedIn link
+    type: string
+  - name: github
+    label: GitHub link
+    type: string
+- name: news
+  label: News
+  type: file
+  path: data/news.json
+  format: json
+  list: true
+  fields:
+  - name: title
+    label: News text
+    type: text
+    required: true
+  - name: when
+    label: Date
+    type: date
+  - name: link
+    label: Link
+    type: string
+    description: Start with https://
+  - name: show
+    label: Show on website
+    type: boolean
+    default: true
+- name: research
+  label: Research
+  type: file
+  path: data/research.json
+  format: json
+  list: true
+  fields:
+  - name: title
+    label: Title
+    type: string
+    required: true
+  - name: text
+    label: Summary
+    type: text
+  - name: link
+    label: Link
+    type: string
+    description: Start with https://
+  - name: show
+    label: Show on website
+    type: boolean
+    default: true
+- name: publications
+  label: Publications
+  type: file
+  path: data/publications.json
+  format: json
+  list: true
+  fields:
+  - name: title
+    label: Paper title
+    type: string
+    required: true
+  - name: authors
+    label: Authors
+    type: string
+    description: Separate names with commas.
+  - name: kind
+    label: Type
+    type: select
+    options:
+      values:
+      - Conference
+      - Journal
+      - Preprint
+  - name: venue
+    label: Conference or journal name
+    type: string
+  - name: when
+    label: Year
+    type: number
+  - name: link
+    label: DOI or paper page link
+    type: string
+    description: Start with https://
+  - name: pdf
+    label: PDF link
+    type: string
+  - name: code
+    label: Code link
+    type: string
+  - name: star
+    label: Show on the front page
+    type: boolean
+  - name: show
+    label: Show on website
+    type: boolean
+    default: true
+- name: grants
+  label: Grants
+  type: file
+  path: data/grants.json
+  format: json
+  list: true
+  fields:
+  - name: title
+    label: Grant title
+    type: string
+    required: true
+  - name: org
+    label: Funder
+    type: string
+  - name: role
+    label: Your role
+    type: string
+  - name: when
+    label: Year
+    type: number
+  - name: link
+    label: Link
+    type: string
+    description: Start with https://
+  - name: show
+    label: Show on website
+    type: boolean
+    default: true
+- name: talks
+  label: Talks
+  type: file
+  path: data/talks.json
+  format: json
+  list: true
+  fields:
+  - name: title
+    label: Title
+    type: string
+    required: true
+  - name: org
+    label: Event and place
+    type: string
+  - name: when
+    label: Date
+    type: date
+  - name: slides
+    label: Slides link
+    type: string
+  - name: video
+    label: Video link
+    type: string
+  - name: show
+    label: Show on website
+    type: boolean
+    default: true
+- name: teaching
+  label: Teaching
+  type: file
+  path: data/teaching.json
+  format: json
+  list: true
+  fields:
+  - name: title
+    label: Course
+    type: string
+    required: true
+  - name: org
+    label: Study programme and university
+    type: string
+  - name: when
+    label: Semester
+    type: string
+  - name: link
+    label: Course material link
+    type: string
+  - name: show
+    label: Show on website
+    type: boolean
+    default: true
+- name: students
+  label: Students
+  type: file
+  path: data/students.json
+  format: json
+  list: true
+  fields:
+  - name: title
+    label: Name
+    type: string
+    required: true
+    description: Ask the student before you show their name.
+  - name: text
+    label: Topic
+    type: string
+  - name: role
+    label: Status
+    type: select
+    options:
+      values:
+      - Current
+      - Graduated
+  - name: when
+    label: Year
+    type: number
+  - name: papers
+    label: Papers from this supervision
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: Paper title
+      type: string
+    - name: link
+      label: Paper link
+      type: string
+  - name: show
+    label: Show on website
+    type: boolean
+    default: true
+- name: services
+  label: Services
+  type: file
+  path: data/services.json
+  format: json
+  list: true
+  fields:
+  - name: title
+    label: Role
+    type: string
+    required: true
+  - name: org
+    label: Organisation, journal or conference
+    type: string
+  - name: when
+    label: Year
+    type: string
+  - name: link
+    label: Link
+    type: string
+    description: Start with https://
+  - name: show
+    label: Show on website
+    type: boolean
+    default: true
